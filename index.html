@@ -90,7 +90,57 @@ body.focus-lock{overflow:hidden;overscroll-behavior:none}body.focus-lock> :not(#
 #focus26 .focus-number{font-size:clamp(48px,min(calc(var(--board-h,360px)*.65),calc(var(--board-w,700px)*.30)),350px);line-height:.9;letter-spacing:-.05em;font-weight:900;align-self:stretch;padding:0}
 #focus26 .focus-service{font-size:12px;line-height:1.1;padding:2px 5px;min-height:0}
 #focus26 .focus-footer{flex-direction:row;align-items:center;gap:4px;min-width:0}#focus26 .focus-actions{flex:1;gap:3px;flex-wrap:wrap}#focus26 .focus-actions button{min-width:0;flex:1 0 auto}#focus26 .focus-confirm{width:auto;flex:none;min-height:40px;font-size:12px;padding:5px 8px}
-.adv-server{background:#d3f3de;color:#125c33;padding:2px 4px;border-radius:5px;font-weight:850}.adv-focus-setup{display:flex;gap:4px;flex-wrap:wrap;font-size:11px;color:#253e32}.adv-focus-setup label{white-space:nowrap}.adv-focus-setup select{font-size:12px;padding:3px;color:#253e32;background:#f1f5f3;border-color:#bdcec5;max-width:110px}#focus26 .focus-footer:has(.adv-focus-setup){flex-wrap:wrap}#focus26 .adv-focus-setup{flex:1 0 100%}.first-pick31{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0}.first-pick31 b{font-size:12px}.first-btn31{padding:6px 12px;border:1px solid #a5b9ad;border-radius:8px;background:#f2f5f3;color:#253e32;min-height:36px}.first-btn31.chosen31{background:#d3f3de;border-color:#217747;color:#125c33;font-weight:800}#focus26 .adv-focus-setup{justify-content:space-between;gap:5px}#focus26 .first-pick31{margin:0;flex-wrap:nowrap;min-width:0}#focus26 .first-btn31{font-size:12px;padding:4px 8px;min-height:32px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style><h1>🏸 不胖羽球</h1><small>公平輪替 · 雙打戰績 · 13 分制</small><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><script>
+.adv-server{background:#d3f3de;color:#125c33;padding:2px 4px;border-radius:5px;font-weight:850}.adv-focus-setup{display:flex;gap:4px;flex-wrap:wrap;font-size:11px;color:#253e32}.adv-focus-setup label{white-space:nowrap}.adv-focus-setup select{font-size:12px;padding:3px;color:#253e32;background:#f1f5f3;border-color:#bdcec5;max-width:110px}#focus26 .focus-footer:has(.adv-focus-setup){flex-wrap:wrap}#focus26 .adv-focus-setup{flex:1 0 100%}.first-pick31{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0}.first-pick31 b{font-size:12px}.first-btn31{padding:6px 12px;border:1px solid #a5b9ad;border-radius:8px;background:#f2f5f3;color:#253e32;min-height:36px}.first-btn31.chosen31{background:#d3f3de;border-color:#217747;color:#125c33;font-weight:800}#focus26 .adv-focus-setup{justify-content:space-between;gap:5px}#focus26 .first-pick31{margin:0;flex-wrap:nowrap;min-width:0}#focus26 .first-btn31{font-size:12px;padding:4px 8px;min-height:32px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 3.2 — calm clubhouse, mobile-first controls */
+body:not(.focus-lock){background:#eef3ef;color:#223a32;padding:clamp(12px,3vw,24px);font-family:system-ui,-apple-system,sans-serif}
+body>h1{color:#174b39;font-size:clamp(27px,6vw,36px);letter-spacing:-.04em;margin:8px 0 3px}
+body>small{color:#526c60;font-size:13px;letter-spacing:.04em}
+body>section:not(#focus26){background:#fff;border:1px solid #dbe5de;border-radius:20px;box-shadow:0 4px 18px #233e2e09;padding:clamp(13px,3vw,22px);margin:14px 0}
+body>section:not(#focus26) h2{font-size:22px;margin:8px 0 14px;color:#174b39}
+body>section:not(#focus26) h3{font-size:17px;margin:20px 0 10px;color:#284e40}
+body>section:not(#focus26) small,.attendance-note{color:#536c60}
+body>section:not(#focus26) button{background:#205b46;color:white;border:1px solid #205b46;border-radius:11px;box-shadow:none;padding:10px 12px}
+body>section:not(#focus26) button:disabled{opacity:.48}
+body>section:not(#focus26) input,body>section:not(#focus26) select{background:#f7faf8;color:#223a32;border:1px solid #cbd9d0;border-radius:10px}
+body>section:not(#focus26) input[type=checkbox]{accent-color:#237454}
+body>section:not(#focus26) details{background:#f5f8f5;border:1px solid #e0e9e2;border-radius:12px;margin:10px 0;padding:8px 12px}
+body>section:not(#focus26) summary{font-size:14px;color:#315748}
+body>section:not(#focus26) .preview,body>section:not(#focus26) .award{background:#edf5ef;border:1px solid #dce9df;color:#274b3c;border-radius:12px}
+body>section:not(#focus26) td,body>section:not(#focus26) th{border-color:#e1e9e3;padding:10px 5px}
+body>section:not(#focus26) th{background:#eef4ef;color:#4d695b;font-size:12px}
+body>section:not(#focus26) .person,body>section:not(#focus26) #history-management .pick{border-color:#e0e9e2}
+body>section:not(#focus26) .person small,body>section:not(#focus26) a{color:#27674d}
+body>section:not(#focus26) .pending-label{color:#4d695b}
+body>section:not(#focus26) .danger,body>section:not(#focus26) button[onclick="end()"]{background:#fff;color:#9b4545;border-color:#e0c1c1}
+#game{background:#fff!important;box-shadow:0 4px 18px #233e2e09!important}
+#game #clock{color:#24644b;font-size:32px;letter-spacing:-.02em}
+#game .teams{border-radius:14px;box-shadow:none}
+#game .serve24{background:#e9f3ed;color:#205b46;border:1px solid #d5e6da}
+#game .deuce25{background:#f9f5e8;color:#795b20;border-color:#e9dfbf;font-size:13px;padding:7px}
+#game .team button{background:var(--team-button);border-color:var(--team-accent);color:#fff}
+#game .score-tools24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .score-tools24 button[onclick="toggleBig()"]{grid-column:1/-1;background:#174c39;font-size:17px;min-height:52px}
+#game .score-tools24 button:not([onclick="toggleBig()"]){background:#edf3ef;color:#315748;border-color:#d7e3da}
+#game .first-btn31{background:#fff;color:#315748;border-color:#c8d9ce}
+#game .first-btn31.chosen31{background:#d3f3de;color:#125c33;border-color:#217747}
+#game .pick{border-radius:10px;background:#f1f6f2;margin:8px 0}
+#focus26{background:#fff;gap:5px}
+#focus26 .focus-team{border-radius:12px;border-color:#e0e5e5;--accent:#22588e;--active:#edf5ff}
+#focus26 .focus-team.orange{--accent:#a24e1e;--active:#fff3e8}
+#focus26 .focus-team.focus-serving{border-color:var(--accent);border-width:2px}
+#focus26 .focus-head button,#focus26 .focus-actions button{border:1px solid #dbe4df;background:#f4f7f5;color:#344b40;border-radius:9px}
+#focus26 .focus-head button:active,#focus26 .focus-actions button:active{background:#dce9e1}
+#focus26 .focus-confirm:not(:disabled){background:#206548;border-color:#206548}
+#focus26 .focus-number{letter-spacing:-.035em}
+#focus26 .focus-service{font-weight:650}
+#focus26 .adv-server{border-radius:6px;background:#ccebd6;color:#14582f}
+#focus26 .focus-setup32{background:#f0f5f1;border:1px solid #dce7df;border-radius:9px;padding:5px 7px;display:flex;justify-content:space-between;align-items:center;gap:7px;flex:1 0 100%;flex-wrap:wrap}
+#focus26 .focus-setup32 .first-pick31{flex:1 1 auto}
+#focus26 .focus-setup32 .first-btn31{min-height:36px}
+#focus26 .focus-actions button[onclick="undoPoint()"]{font-weight:800}
+.club-version32{display:inline-block;color:#557566;font-size:11px;background:#e0ebe2;border-radius:20px;padding:4px 9px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,border-color .12s}#focus26 .focus-team:active:not(:disabled){filter:brightness(.96)}}
+</style><h1>🏸 不胖羽球 <span class="club-version32">3.2</span></h1><small>公平輪替 · 雙打戰績 · 13 分制</small><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
 function save(){if(viewing)return;try{localStorage.setItem('badminton-v1',JSON.stringify(s))}catch(e){}}function roster(){ $('setup').innerHTML='<h2>球員名單</h2><div class="line">人數 <select id="count" onchange="resize(+this.value)">'+Array.from({length:7},(_,i)=>'<option '+(s.players.length===i+5?'selected':'')+'>'+(i+5)+'</option>').join('')+'</select> 分鐘 <input type="number" min="10" max="300" value="'+s.minutes+'" onchange="s.minutes=Math.max(10,Math.min(300,+this.value||120));save()"></div>'+s.players.map((p,i)=>'<div class="line"><span>'+(i+1)+'</span><input maxlength="24" placeholder="球員姓名" value="'+esc(p.name)+'" oninput="s.players['+i+'].name=this.value;save()"><select onchange="s.players['+i+'].level=+this.value;save()">'+[1,2,3,4,5].map(l=>'<option value="'+l+'" '+(p.level===l?'selected':'')+'>'+['','★ 初學','★★ 初階','★★★ 中階','★★★★ 進階','★★★★★ 高手'][l]+'</option>').join('')+'</select></div>').join('')+'<button class="wide" onclick="start()">開始今日球局</button>'}
@@ -324,5 +374,9 @@ advSelect=function(g,k){let picks=firstChoices31(g);return '<div class="first-pi
 const serve31=setServe;setServe=function(k){let g=s.current;if(!viewing&&advOn(g)&&!g.x&&!g.y){firstChoices31(g);g.firstServe=k;g.serve=k;applyFirst31(g)}serve31(k)};
 const init31=advInit;advInit=function(g){init31(g);if(advOn(g)&&!g.x&&!g.y&&!g.adv.log.length){firstChoices31(g);applyFirst31(g)}};
 const score31=score;score=function(k,d){let g=s.current;if(!viewing&&advOn(g)&&!g.x&&!g.y)applyFirst31(g);score31(k,d)};
+
+function compactFocus32(html,g){if(g.x||g.y){html=html.replace('<button onclick="score(\'x\',-1)" '+(!g.x?'disabled':'')+'>藍 −1</button><button onclick="score(\'y\',-1)" '+(!g.y?'disabled':'')+'>橘 −1</button>',advOn(g)?'':'<button onclick="score(\'x\',-1)" '+(!g.x?'disabled':'')+'>藍 −1</button><button onclick="score(\'y\',-1)" '+(!g.y?'disabled':'')+'>橘 −1</button>')}return html.replace('class="adv-focus-setup"','class="adv-focus-setup focus-setup32"').replace('↶ 復原上一分','↶ 上一分').replace('比賽進行中</button>','比賽中</button>')}
+const focus32=focusHTML26;focusHTML26=function(g){return compactFocus32(focus32(g),g)};
+const render32=render;render=function(){let prior=[...document.querySelectorAll('body>section:not(#focus26) details')].filter(e=>e.open).map(e=>e.querySelector('summary')?.textContent).filter(Boolean);render32();for(let e of document.querySelectorAll('body>section:not(#focus26) details'))if(prior.includes(e.querySelector('summary')?.textContent))e.open=true;if(viewing)return;let game=$('game');if(s.current&&game){let adv=game.querySelector('input[onchange="advToggle(this.checked)"]')?.closest('label');let team=game.querySelector('.teams');let mode=[...game.querySelectorAll('button')].find(b=>b.getAttribute('onclick')==="chooseMode('quick')");if(adv&&team){let anchor=game.querySelector('.serve24')||team;anchor.before(adv)}if(advOn(s.current)&&mode){let row=mode.closest('.line');if(row)row.hidden=true}let endBtn=game.querySelector('button[onclick="end()"]');if(endBtn)game.append(endBtn)}};
 initAttendance();if(!viewing){archive();save()}setInterval(tick,1000);render();
 </script></html>
