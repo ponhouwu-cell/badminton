@@ -78,6 +78,18 @@ body.focus-lock{overflow:hidden;overscroll-behavior:none}body.focus-lock> :not(#
 #focus26 .focus-confirm{min-height:44px;font-size:13px}
 @media(orientation:landscape){#focus26 .focus-team{grid-template-rows:auto auto minmax(0,1fr) auto;padding:2px 6px;gap:0}#focus26 .focus-number{font-size:clamp(48px,58dvh,290px)}#focus26 .focus-names{font-size:clamp(12px,3.7dvh,20px)}#focus26 .focus-teamname{font-size:11px}#focus26 .focus-service{font-size:11px;padding:2px 6px}#focus26 .focus-info{font-size:11px}#focus26 .focus-footer{flex-direction:row;align-items:center;flex-wrap:nowrap}#focus26 .focus-actions{gap:4px;flex-wrap:nowrap}#focus26 .focus-actions button{min-width:0;flex:1 1 auto;white-space:nowrap;padding:4px 6px}#focus26 .focus-confirm{flex:none;white-space:nowrap;width:auto}}
 @media(orientation:landscape) and (max-height:260px){#focus26 .focus-head button,#focus26 .focus-actions button,#focus26 .focus-confirm{min-height:36px}#focus26 .focus-info{font-size:10px}}
+
+/* 2.9: landscape canvas independent of device orientation lock */
+#focus26{inset:auto;left:var(--board-left,50vw);top:var(--board-top,50vh);width:var(--board-w,100vw);height:var(--board-h,100dvh);transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:3px;padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+#focus26.rotate29{transform:translate(-50%,-50%) rotate(90deg);padding:5px max(10px,env(safe-area-inset-bottom)) 5px max(10px,env(safe-area-inset-top))}
+#focus26 .focus-head{min-width:0;gap:5px}#focus26 .focus-head strong{font-size:15px}#focus26 .focus-head small{font-size:13px}#focus26 .focus-head button,#focus26 .focus-actions button{font-size:12px;min-height:40px;padding:4px 9px}
+#focus26 .focus-info{font-size:11px;line-height:1.1;gap:3px 8px}#focus26 .focus-info::after{content:none}
+#focus26 .focus-court{height:100%;min-height:0;gap:5px}
+#focus26 .focus-team{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:stretch;align-items:center;gap:0;padding:3px 5px;border-radius:8px}
+#focus26 .focus-teamname{font-size:12px;line-height:1.1}#focus26 .focus-names{font-size:clamp(12px,calc(var(--board-h,360px)*.043),20px);line-height:1.15;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#focus26 .focus-number{font-size:clamp(48px,min(calc(var(--board-h,360px)*.65),calc(var(--board-w,700px)*.30)),350px);line-height:.9;letter-spacing:-.05em;font-weight:900;align-self:stretch;padding:0}
+#focus26 .focus-service{font-size:12px;line-height:1.1;padding:2px 5px;min-height:0}
+#focus26 .focus-footer{flex-direction:row;align-items:center;gap:4px;min-width:0}#focus26 .focus-actions{flex:1;gap:3px;flex-wrap:wrap}#focus26 .focus-actions button{min-width:0;flex:1 0 auto}#focus26 .focus-confirm{width:auto;flex:none;min-height:40px;font-size:12px;padding:5px 8px}
 </style><h1>🏸 不胖羽球</h1><small>公平輪替 · 雙打戰績 · 13 分制</small><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
@@ -278,5 +290,10 @@ const draw28=drawFocus26;drawFocus26=function(){draw28();fitScore28()};
 window.addEventListener('resize',fitScore28);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',fitScore28);
 if(typeof ResizeObserver!=='undefined'){let observer28=new ResizeObserver(fitScore28);const drawObserved28=drawFocus26;drawFocus26=function(){drawObserved28();observer28.disconnect();let el=$('focus26');if(el)observer28.observe(el)}}
+
+function focusSize29(w,h){return {rotate:h>w,width:Math.max(w,h),height:Math.min(w,h)}}
+function layoutFocus29(){let el=$('focus26');if(!el)return;let v=window.visualViewport,w=v?.width||window.innerWidth,h=v?.height||window.innerHeight,d=focusSize29(w,h);el.classList.toggle('rotate29',d.rotate);el.style.setProperty('--board-w',d.width+'px');el.style.setProperty('--board-h',d.height+'px');el.style.setProperty('--board-left',((v?.offsetLeft||0)+w/2)+'px');el.style.setProperty('--board-top',((v?.offsetTop||0)+h/2)+'px');fitScore28()}
+const draw29=drawFocus26;drawFocus26=function(){draw29();layoutFocus29()};
+window.addEventListener('resize',layoutFocus29);window.visualViewport?.addEventListener('resize',layoutFocus29);window.visualViewport?.addEventListener('scroll',layoutFocus29);
 initAttendance();if(!viewing){archive();save()}setInterval(tick,1000);render();
 </script></html>
