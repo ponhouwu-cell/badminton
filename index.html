@@ -262,7 +262,66 @@ body>section:not(#focus26) th{background:#eeeee5;color:#5a6b5d}body>section:not(
 #focus26 .first-btn31{min-height:31px;font-weight:750}
 #focus26 .focus-team:active:not(:disabled){filter:brightness(.92)}
 @media(prefers-reduced-motion:no-preference){#focus26 .focus-team.pulse34 .focus-number{animation:point35 .16s ease-out}#focus26 .focus-team.pulse34{animation:flash35 .2s ease-out}@keyframes point35{0%{transform:scale(.94);opacity:.78}100%{transform:scale(1);opacity:1}}@keyframes flash35{0%{filter:brightness(.91)}100%{filter:brightness(1)}}}
-</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 3.6</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
+
+/* 3.7 — editorial dashboard + uncluttered mobile scoreboard */
+body:not(.focus-lock){background:#f3f2ed;padding-top:10px}
+body>header.club33{padding:10px 3px 13px}
+.club-mark33{width:46px;height:46px;border-radius:14px}
+.club-brand33 h1{font-size:26px}
+body>section:not(#focus26){padding:16px;border-radius:19px;box-shadow:0 3px 18px #26382c0c}
+#game .match-summary37{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;background:#203d32;color:#fff;padding:12px;border-radius:15px;margin-bottom:13px}
+#game .match-summary37>div{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#game .match-summary37>div+div{border-left:1px solid #ffffff26;padding-left:10px}
+#game .match-summary37 small{font-size:11px;color:#c5d7cb;letter-spacing:.03em}
+#game .match-summary37 b{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+#game .match-summary37 #clock{color:#fff;font-size:clamp(22px,6vw,31px);line-height:1.15;letter-spacing:-.04em}
+#game .match-summary37 #clock.long37{font-size:12px}
+#game .waiting37{padding:15px;background:#f6eedb;border-radius:13px;color:#674f28;margin:10px 0}
+#game .waiting37 b{display:block;font-size:16px;margin-bottom:5px}
+#game .waiting37 p{font-size:13px;margin:0;line-height:1.6}
+#game .wait-actions37{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#game .wait-actions37 button{flex:1}
+#game .person .line{gap:6px}
+#game .person button{background:#e9eee8;color:#28483b;font-size:13px;min-height:42px}
+#game .person button[onclick*="leave"]{background:#f6e9e5;color:#914a3e}
+#game .person button[onclick*="arrive"],#game .person button[onclick*="resume"]{background:#24543e;color:#fff}
+#game .person>div:first-child{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#game .person>div:first-child .attendance-note{flex-basis:100%;margin:0;font-size:12px}
+#game .person>div:first-child small{background:#e6eee4;padding:3px 7px;border-radius:20px;font-size:11px}
+#game .person{padding:10px 0}
+#game .teams{background:#e9ebe3;padding:5px;gap:5px}
+#game .team{padding:9px 6px;border-radius:12px}
+#game .team>p{min-height:1.8em}
+#game .team .score{line-height:1;padding:3px 0}
+#game .team button{min-height:42px}
+#game .score-tools24 button[onclick="toggleBig()"]{background:#193d31}
+#game .serve24 .line button{background:#e0e9de;color:#28503c;font-size:13px}
+#game .serve24 .line button.selected37{background:#24543e;color:white}
+#game .score-tools24{gap:6px}
+#game .match-meta37{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#game .match-meta37>div{padding:10px;background:#f3f3ed;border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+#game .match-meta37 small{display:block;font-size:11px;margin-bottom:4px}
+#game .pick{padding:9px;font-size:13px}
+#stats .award{padding:12px;font-size:14px}
+#stats table tr:nth-child(even){background:#faf9f5}
+#stats .scroll{border-radius:10px}
+#focus26{background:#f8f8f5;gap:5px}
+#focus26 .focus-head{background:transparent;color:#193d31;padding:0 3px}
+#focus26 .focus-head strong{color:#193d31;font-size:15px}
+#focus26 .focus-head small{color:#52665a;font-size:12px}
+#focus26 .focus-head button{background:#e8eee7;color:#254838;border:0;min-height:34px}
+#focus26 .focus-court{background:#243e35;padding:4px;gap:4px;border-radius:13px}
+#focus26 .focus-team{background:var(--wash);box-shadow:inset 0 0 0 2px var(--edge);border-radius:8px;gap:1px;padding:5px 8px}
+#focus26 .focus-team.focus-serving{background:var(--active);box-shadow:inset 0 0 0 4px var(--accent);padding:5px 8px}
+#focus26 .focus-team.winner35{background:#f7edcf;box-shadow:inset 0 0 0 4px #b28a37}
+#focus26 .focus-teamname{font-size:11px}
+#focus26 .focus-names{font-size:clamp(13px,calc(var(--board-h,360px)*.046),21px);max-height:2.5em}
+#focus26 .focus-service{font-size:11px;padding:3px 8px}
+#focus26 .focus-footer{padding:3px;gap:3px}
+#focus26 .focus-actions button,#focus26 .focus-confirm{min-height:36px}
+#focus26 .focus-info b{font-size:11px}
+@media(max-width:380px){body>section:not(#focus26){padding:12px}.match-summary37{gap:4px!important}.match-summary37>div+div{padding-left:6px!important}}
+</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 3.7</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
 function save(){if(viewing)return;try{localStorage.setItem('badminton-v1',JSON.stringify(s))}catch(e){}}function roster(){ $('setup').innerHTML='<h2>球員名單</h2><div class="line">人數 <select id="count" onchange="resize(+this.value)">'+Array.from({length:8},(_,i)=>'<option '+(s.players.length===i+4?'selected':'')+'>'+(i+4)+'</option>').join('')+'</select> 分鐘 <input type="number" min="10" max="300" value="'+s.minutes+'" onchange="s.minutes=Math.max(10,Math.min(300,+this.value||120));save()"></div>'+s.players.map((p,i)=>'<div class="line"><span>'+(i+1)+'</span><input maxlength="24" placeholder="球員姓名" value="'+esc(p.name)+'" oninput="s.players['+i+'].name=this.value;save()"><select onchange="s.players['+i+'].level=+this.value;save()">'+[1,2,3,4,5].map(l=>'<option value="'+l+'" '+(p.level===l?'selected':'')+'>'+['','★ 初學','★★ 初階','★★★ 中階','★★★★ 進階','★★★★★ 高手'][l]+'</option>').join('')+'</select></div>').join('')+'<button class="wide" onclick="start()">開始今日球局</button>'}
@@ -303,7 +362,7 @@ let history=readLocal('badminton-history',[]), regular=readLocal('badminton-regu
 function beep(){if(!sound||viewing)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),v=audio.createGain();o.connect(v);v.connect(audio.destination);o.frequency.value=740;v.gain.value=.12;o.start();o.stop(audio.currentTime+.22)}catch(e){}}
 function activeIds(){return s.players.map((p,i)=>i).filter(i=>!s.players[i].waiting&&!s.players[i].away&&!s.players[i].left)}
 function plan(extra){
- let old=s.games;if(extra)s.games=old.concat([extra]);let {m,pair,opp,key}=metrics();s.games=old;
+ let old=s.games;if(extra)s.games=old.concat([extra]);let result;try{result=metrics()}finally{s.games=old}let {m,pair,opp,key}=result;
  let ids=activeIds(),n=ids.length,best=Infinity,choice=null;if(n<4)return null;
  // Only eligible rounds contribute expected participation: late arrivals owe no past rounds.
  for(let ii=0;ii<n-3;ii++)for(let jj=ii+1;jj<n-2;jj++)for(let kk=jj+1;kk<n-1;kk++)for(let ll=kk+1;ll<n;ll++){
@@ -343,7 +402,7 @@ start=function(){if(viewing)return;if(s.players.some(p=>!p.name.trim()))return a
 };
 const resetOld=reset;reset=function(){archive();resetOld();if(!s.start){s.players=s.players.filter(p=>!p.left).slice(0,11).map(p=>({name:p.name,level:p.level}));while(s.players.length<4)s.players.push({name:'',level:3});save();render()}};
 const endOld=end;end=function(){endOld();if(s.end)archive()};
-finish=function(){let g=s.current;if(viewing||!g||g.quickPending||!won25(g))return;beep();s.games.push(g);if(Date.now()-s.start>=s.minutes*60000){s.current=null;s.end=Date.now()}else{s.current=preview||plan();preview=null;s.preview=null}archive();save();render()};
+finish=function(){let g=s.current;if(viewing||!g||g.quickPending||!won25(g))return;beep();s.games.push(g);if(Date.now()-s.start>=s.minutes*60000){s.current=null;s.end=Date.now()}else{s.current=preview&&preview.eligible?.length===activeIds().length&&preview.eligible.every(i=>activeIds().includes(i))?preview:plan();preview=null;s.preview=null}archive();save();render()};
 function changeStatus(i,action){
  if(viewing||s.end||!s.start)return;let p=s.players[i];if(!p)return;
  if(action==='arrive'&&(!p.waiting&&!p.left))return;
@@ -365,7 +424,7 @@ function addPlayer(){if(viewing||s.end)return;if(s.players.filter(p=>!p.waiting&
 function attendancePanel(){return '<details id="attendance" '+(s.players.some(p=>p.waiting)?'open':'')+'><summary>球員管理｜'+activeIds().length+' 人可輪替'+(s.players.some(p=>p.waiting)?' · '+s.players.filter(p=>p.waiting).length+' 人未到':'')+'</summary><p class="attendance-note">每場依排定當時可輪替的人數分配公平機會；中途到場者從下一場起計，不補遲到場次。</p>'+s.players.map((p,i)=>'<div class="person"><div><b>'+esc(p.name)+'</b> <small>'+statusLabel(p)+'</small><p class="attendance-note">'+esc(attendanceText(p))+'</p></div><div class="line">'+(p.waiting||p.left?'<button onclick="changeStatus('+i+',\'arrive\')">'+(p.waiting?'已到場':'重新到場')+'</button>':'<button onclick="changeStatus('+i+',\''+(p.away?'resume':'pause')+'\')">'+(p.away?'恢復上場':'暫時休息')+'</button><button onclick="changeStatus('+i+',\'leave\')">離場</button>')+'</div></div>').join('')+'<button class="wide" onclick="addPlayer()">＋ 中途加入</button></details>'}
 function attendanceSummary(){let {m}=metrics();return '<details><summary>出席紀錄與公平輪替</summary><p class="attendance-note">應上場及應裁判按各場可輪替人數累計（非事後補足）。舊版紀錄如無出席資訊，按當時名單推估。</p><div class="scroll"><table><tr><th>球員</th><th>可輪替場次</th><th>實際／應上場</th><th>實際／應裁判</th></tr>'+s.players.map((p,i)=>'<tr><td>'+esc(p.name)+'</td><td>'+m[i].eligible+'</td><td>'+m[i].p+' / '+m[i].expectedP.toFixed(1)+'</td><td>'+m[i].r+' / '+m[i].expectedR.toFixed(1)+'</td></tr>').join('')+'</table></div>'+s.players.map(p=>'<p><b>'+esc(p.name)+'</b> <small>'+esc(statusLabel(p))+'｜'+esc(attendanceText(p))+'</small></p>').join('')+'</details>'}
 
-function undoGame(){if(!s.games.length||!confirm('撤銷上一場並重新登錄？目前未確認比分將清除。'))return;s.current=s.games.pop();s.end=0;preview=null;archive();if(!s.games.length){history=history.filter(a=>a.start!==s.start);writeLocal('badminton-history',history)}save();render()}
+function undoGame(){if(!s.games.length||!confirm('撤銷上一場並重新登錄？目前未確認比分將清除。'))return;s.current=s.games.pop();s.end=0;preview=null;delete s.current.duration;delete s.current.finishedAt;archive();if(!s.games.length){history=history.filter(a=>a.start!==s.start);writeLocal('badminton-history',history)}save();render()}
 function editGame(i){let g=s.games[i],v=prompt('輸入正確比分（藍隊:橘隊）',g.x+':'+g.y);if(v===null)return;let a=v.split(/[:：]/).map(Number);if(a.length!==2||!valid25(a[0],a[1],g.rule??13))return alert('比分不符合該場計分規則');[g.x,g.y]=a;archive();preview=null;save();render()}
 function useRegular(){let chosen=[...document.querySelectorAll('.regular:checked')].map(e=>regular[+e.value]);if(chosen.length<4||chosen.length>11)return alert('請選4–11人');s.players=chosen.map(p=>({...p}));save();render()}
 function awards(){let {m}=metrics(),eligible=m.map((v,i)=>({...v,i})).filter(v=>v.p);if(!eligible.length)return [];let win=[...eligible].sort((a,b)=>b.w/b.p-a.w/a.p||b.p-a.p||b.d-a.d)[0],iron=[...eligible].sort((a,b)=>b.p-a.p)[0],net=[...eligible].sort((a,b)=>b.d-a.d)[0];return [['勝率王',s.players[win.i].name,Math.round(win.w/win.p*100)+'%'],['今日鐵人',s.players[iron.i].name,iron.p+' 場'],['淨分王',s.players[net.i].name,String(net.d)]]}
@@ -409,7 +468,7 @@ const finish24=finish;finish=function(){let g=s.current;if(viewing||busyFinish||
 const undo24=undoGame;undoGame=function(){undo24();if(s.current){preview=null;s.preview=null;save();render()}};
 function changeWeights(){if(viewing)return;let v=['wf','ws','wv'].map(id=>Number($(id).value));if(v.some(n=>!Number.isFinite(n)||n<0)||v.reduce((a,b)=>a+b,0)!==100||v[0]<40)return alert('三項權重合計須為100%，公平性至少40%。');weights=v;writeLocal('badminton-weights',weights);preview=null;s.preview=null;save();render()}
 function settings24(){return '<details><summary>⚖️ 公平性設定</summary><p class="attendance-note">合計100%，公平性至少40%；套用後影響後續分隊，當前場次不變。</p>'+['輪替公平','實力平衡','搭檔多樣性'].map((n,i)=>'<label class="line">'+n+' <input id="'+['wf','ws','wv'][i]+'" type="number" min="0" max="100" value="'+weights[i]+'">%</label>').join('')+'<button onclick="changeWeights()">套用權重</button></details>'}
-function manual24(){let g=s.current;if(!g)return '';let ids=activeIds(),slots=[...g.a,...g.b,...(ids.length>=5?[g.r]:[])];return '<details><summary>🔄 手動調整本場分隊</summary><p class="attendance-note">4人時自行計分，5人以上選擇4位球員及1位裁判；調整將清除本場未確認比分及計時。</p>'+slots.map((x,i)=>'<label class="line">'+['藍隊1','藍隊2','橘隊1','橘隊2','裁判'][i]+'<select id="slot'+i+'">'+ids.map(j=>'<option value="'+j+'" '+(x===j?'selected':'')+'>'+name(j)+'</option>').join('')+'</select></label>').join('')+'<button class="wide" onclick="applyManual()">確認調整</button><button class="wide" onclick="replan24()">重新分隊</button></details>'}
+function manual24(){let g=s.current;if(!g)return '';let ids=activeIds(),slots=[...g.a,...g.b,...(ids.length>=5?[g.r??ids.find(i=>!g.a.concat(g.b).includes(i))]:[])];return '<details><summary>🔄 手動調整本場分隊</summary><p class="attendance-note">4人時自行計分，5人以上選擇4位球員及1位裁判；調整將清除本場未確認比分及計時。</p>'+slots.map((x,i)=>'<label class="line">'+['藍隊1','藍隊2','橘隊1','橘隊2','裁判'][i]+'<select id="slot'+i+'">'+ids.map(j=>'<option value="'+j+'" '+(x===j?'selected':'')+'>'+name(j)+'</option>').join('')+'</select></label>').join('')+'<button class="wide" onclick="applyManual()">確認調整</button><button class="wide" onclick="replan24()">重新分隊</button></details>'}
 function replaceRound(g){initRound(g);s.current=g;preview=null;s.preview=null;save();render()}
 function applyManual(){if(viewing||!s.current)return;let ids=activeIds(),count=ids.length===4?4:5;if(ids.length<4)return alert('至少需要4人');let v=Array.from({length:count},(_,i)=>Number($('slot'+i)?.value));if(new Set(v).size!==count||v.some(i=>!ids.includes(i)))return alert('請選擇不同的可輪替球員');if(!confirm('確認調整？本場尚未確認的比分及計時將清除。'))return;replaceRound({a:v.slice(0,2),b:v.slice(2,4),r:v[4]??null,x:0,y:0,eligible:ids})}
 function replan24(){if(viewing||!s.current)return;let g=plan();if(!g)return;if(!confirm('依目前設定重新安排本場？比分及計時將清除。'))return;replaceRound(g)}
@@ -432,7 +491,7 @@ function rulePanel25(){return '<details><summary>🏸 計分規則（'+label25(r
 function setRule25(){if(viewing)return;let c=Number($('rule25').value);if(![13,15,17,0].includes(c))return;rule25=c;writeLocal('badminton-rule25',c);preview=null;s.preview=null;save();render()}
 quickWinner=function(k){if(viewing||!s.current)return;let g=s.current;initRound(g);if((g.x||g.y)&&!g.quickPending&&!confirm('改用快速登錄將覆蓋目前比分，確定？'))return;g.quickSide=k;g.quickPending=true;g.serve=null;g.pointHistory=[];save();render()};
 function quickPanel25(g){let k=g.quickSide,cap=cap25(g);return '<div class="preview"><b>'+label25(cap)+'</b><p>'+(k?(k==='x'?'藍隊':'橘隊')+'獲勝：輸入最終比分':'先選擇獲勝隊伍')+'</p><div class="line"><label>勝方 <input id="win25" type="number" min="13" '+(cap?'max="'+cap+'"':'')+' value="'+(won25(g)?Math.max(g.x,g.y):13)+'" inputmode="numeric"></label><label>敗方 <input id="lose25" type="number" min="0" value="'+(won25(g)?Math.min(g.x,g.y):0)+'" inputmode="numeric"></label></div><button class="wide" '+(!k?'disabled':'')+' onclick="quickApply25()">套用比分</button><small>延長賽須領先2分；封頂時領先1分亦可。</small></div>'}
-function quickApply25(){if(viewing||!s.current?.quickSide)return;let g=s.current,w=Number($('win25').value),l=Number($('lose25').value);if(w<=l||!valid25(w,l,cap25(g)))return alert('比分不符合本場規則');g.x=g.quickSide==='x'?w:l;g.y=g.quickSide==='y'?w:l;g.quickPending=false;save();render()}
+function quickApply25(){if(viewing||!s.current?.quickSide)return;let g=s.current,win=$('win25').value,lose=$('lose25').value;if(win.trim()===''||lose.trim()==='')return alert('請填寫完整比分');let w=Number(win),l=Number(lose);if(w<=l||!valid25(w,l,cap25(g)))return alert('比分不符合本場規則');g.x=g.quickSide==='x'?w:l;g.y=g.quickSide==='y'?w:l;g.quickPending=false;save();render()}
 const score25=score;score=function(k,d){if(viewing||!s.current)return;if(s.current.quickPending){if(!confirm('取消快速登錄，改為逐分計分？'))return;s.current.quickPending=false;s.current.quickSide=null}score25(k,d)};
 function status25(g){if(won25(g))return '比賽結束';let {x,y}=g,c=cap25(g);if(c!==13&&x===y&&c&&x===c-1)return 'GOLDEN POINT｜黃金決勝分';if(c!==13&&x===y&&x>=12)return 'DEUCE｜平分延長';let a=valid25(x+1,y,c),b=valid25(x,y+1,c);return a&&b?'雙方賽末點':a?'藍隊賽末點':b?'橘隊賽末點':''}
 const render25=render;render=function(){render25();if(!s.start){if(!viewing)$('setup').insertAdjacentHTML('beforeend',rulePanel25());return}let g=s.current;if(g){let t=$('game').querySelector('.teams');if(t){let el=document.createElement('div');el.className='deuce25';el.textContent=label25(cap25(g))+(g.quickPending?'':status25(g)?'｜'+status25(g):'');t.before(el)}let b=[...$('game').querySelectorAll('button')].find(b=>b.textContent.includes('確認比分'));if(b)b.disabled=g.quickPending||!won25(g)}if(!viewing&&!s.end)$('game').insertAdjacentHTML('beforeend',rulePanel25())};
@@ -480,7 +539,7 @@ const advOldChoose=chooseMode;chooseMode=function(m){if(m==='quick'&&advOn(s.cur
 const advOldQuick=quickWinner;quickWinner=function(k){if(advOn(s.current))return alert('進階模式須逐分計分');advOldQuick(k)};
 const advOldScore=score;score=function(k,d){let g=s.current;if(viewing||!g)return;if(!advOn(g))return advOldScore(k,d);if(d===1){if(won25(g)||!['x','y'].includes(k))return;let t=g.serve,id=advServer(g);if(id==null)return alert('請確認發球權');g.adv.log.push({x:g.x,y:g.y,serve:t,right:{...g.adv.right},server:id,winner:k});if(t===k)g.adv.right[k]=(k==='x'?g.a:g.b).find(i=>i!==g.adv.right[k]);advOldScore(k,d)}else if(d===-1&&g[k]){if(g.adv.log.at(-1)?.winner===k)undoPoint();else alert('請依序復原上一分，以保留發球紀錄。')}};
 const advOldUndo=undoPoint;undoPoint=function(){let g=s.current;if(viewing||!g)return;if(!advOn(g))return advOldUndo();let p=g.adv.log.pop();if(!p)return;g.x=p.x;g.y=p.y;g.serve=p.serve;g.adv.right={...p.right};g.pointHistory.pop();g.quickPending=false;save();render()};
-const advOldEdit=editGame;editGame=function(i){let g=s.games[i];if(!g)return;if(advOn(g)&&!confirm('修正最終比分將取消該場個人發球統計，確定？'))return;let old=g.x+':'+g.y;advOldEdit(i);if(old!==g.x+':'+g.y&&g.adv){g.adv.valid=false;archive();save();render()}};
+const advOldEdit=editGame;editGame=function(i){let g=s.games[i];if(!g)return;if(advOn(g)&&!confirm('修正最終比分將取消該場個人發球統計，確定？'))return;let old=g.x+':'+g.y;advOldEdit(i);if(old!==g.x+':'+g.y){if(g.adv)g.adv.valid=false;g.pointHistory=[];g.serve=null;archive();save();render()}};
 function advStats(sessions){let m=new Map(),covered=0,total=0;for(let a of sessions)for(let g of a.games){total++;if(!advOn(g)||g.adv.log.length!==g.x+g.y)continue;covered++;let streak=0,last=null;for(let p of g.adv.log){let n=a.players[p.server]?.name;if(!n)continue;let v=m.get(n)||{name:n,n:0,w:0,best:0};v.n++;if(p.serve===p.winner){v.w++;streak=last===p.server?streak+1:1;v.best=Math.max(v.best,streak);last=p.server}else{streak=0;last=null}m.set(n,v)}}return {rows:[...m.values()],covered,total}}
 function advAwards(sessions){let {rows}=advStats(sessions);if(!rows.length)return [];let out=[],q=rows.filter(v=>v.n>=10).sort((a,b)=>b.w/b.n-a.w/a.n||b.n-a.n);if(q.length){let v=q[0];out.push(['發球王',q.filter(z=>z.w*v.n===v.w*z.n&&z.n===v.n).map(z=>z.name).join('、'),Math.round(100*v.w/v.n)+'%（'+v.w+'/'+v.n+'）'])}for(let [label,key] of [['連發王','best'],['發球鐵人','n'],['發球得分王','w']]){let max=Math.max(...rows.map(v=>v[key]));if(max>0)out.push([label,rows.filter(v=>v[key]===max).map(v=>v.name).join('、'),max+' 次'])}return out}
 function advTable(sessions,title){let {rows,covered,total}=advStats(sessions);return '<details><summary>🔥 '+title+'｜'+covered+'/'+total+' 場完整資料</summary><p class="attendance-note">僅統計完整逐分追蹤場次。發球得分指發球方贏得回合，非直接發球得分；發球王至少10次發球。</p><div class="scroll"><table><tr><th>球員</th><th>發球</th><th>得分</th><th>得分率</th><th>最長連發</th></tr>'+rows.sort((a,b)=>b.n-a.n).map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+v.n+'</td><td>'+v.w+'</td><td>'+Math.round(100*v.w/v.n)+'%</td><td>'+v.best+'</td></tr>').join('')+'</table></div>'+advAwards(sessions).map(a=>'<div class="award">'+esc(a.join('｜'))+'</div>').join('')+'</details>'}
@@ -521,5 +580,14 @@ const html35=focusHTML26;focusHTML26=function(g){let html=html35(g),done=won25(g
 const render35=render;render=function(){render35();if(viewing)return;let el=!s.start?$('setup'):s.end?null:$('game');if(el)el.insertAdjacentHTML('beforeend','<label class="pick"><input type="checkbox" '+(feedback35?'checked':'')+' onchange="toggleFeedback35()">計分回饋｜短音效＋裝置支援時震動</label>')};
 // Resume a previously waiting session after upgrading, without resetting its clock or history.
 function resume36(){if(!viewing&&s.start&&!s.end&&!s.current&&activeIds().length>=4){s.current=plan();preview=null;s.preview=null}}
+
+// Keep quick entry atomic; do not destroy rally history until valid scores are applied.
+const quick37=quickWinner;quickWinner=function(k){let g=s.current;if(viewing||!g||advOn(g))return quick37(k);let prior={serve:g.serve,pointHistory:g.pointHistory.slice()};quick37(k);if(g.quickPending){g.serve=prior.serve;g.pointHistory=prior.pointHistory;save();render()}};
+const apply37=quickApply25;quickApply25=function(){let g=s.current;if(viewing||!g)return;let pending=g.quickPending;apply37();if(pending&&!g.quickPending){g.pointHistory=[];g.serve=null;save();render()}};
+const mode37=chooseMode;chooseMode=function(m){if(viewing)return;if(m==='live'&&s.current?.quickPending){if(!confirm('取消尚未確認的快速登錄？'))return;s.current.quickPending=false;s.current.quickSide=null;save()}mode37(m)};
+const tap37=focusTap27;focusTap27=function(k){if(!['x','y'].includes(k))return;tap37(k)};
+const finish37=finish;finish=function(){if(!viewing&&s.current&&!s.current.quickPending&&won25(s.current)){if(!s.current.startedAt){delete s.current.duration;delete s.current.finishedAt}}finish37()};
+const render37=render;render=function(){render37();if(!s.start)return;let game=$('game'),clock=$('clock');if(!game||!clock)return;let count=activeIds().length;let box=document.createElement('div');box.className='match-summary37';box.innerHTML='<div><small>活動剩餘時間</small></div><div><small>已完成</small><b>'+s.games.length+' 場</b></div><div><small>可輪替</small><b>'+count+' 人</b></div>';clock.before(box);box.firstElementChild.append(clock);let old=box.nextElementSibling;if(old?.tagName==='SMALL'&&old.textContent.startsWith('已完成'))old.remove();if(!s.current&&!s.end&&!viewing){let title=game.querySelector('h2');if(title){title.textContent='等候開賽';let p=title.nextElementSibling;if(p?.tagName==='P')p.remove();title.insertAdjacentHTML('afterend','<div class="waiting37"><b>還差 '+Math.max(0,4-count)+' 位球員</b><p>4人即可雙打自行計分；5人以上自動安排裁判。球友抵達後，請在下方更新出席狀態。</p></div>');let buttons=[...game.querySelectorAll(':scope > button')].filter(b=>['end()','shareSnapshot()'].includes(b.getAttribute('onclick')));if(buttons.length){let row=document.createElement('div');row.className='wait-actions37';buttons[0].before(row);buttons.forEach(b=>row.append(b))}}}if(s.current){let g=s.current;let ps=[...game.querySelectorAll(':scope > p')],ref=ps.find(p=>p.textContent.startsWith('裁判：')),rest=ps.find(p=>p.textContent.startsWith('休息：'));if(ref&&rest){let row=document.createElement('div');row.className='match-meta37';row.innerHTML='<div><small>裁判</small><b>'+name(g.r)+'</b></div><div><small>休息球員</small><b>'+esc(rest.textContent.slice(3))+'</b></div>';ref.before(row);ref.remove();rest.remove()}game.querySelectorAll('.serve24 button').forEach(b=>b.classList.toggle('selected37',b.getAttribute('onclick')==="setServe('"+g.firstServe+"')"))}clock.classList.toggle('long37',clock.textContent.length>8)};
+const tick37=tick;tick=function(){tick37();let c=$('clock');if(c)c.classList.toggle('long37',c.textContent.length>8)};
 initAttendance();resume36();if(!viewing){archive();save()}setInterval(tick,1000);render();
 </script></html>
