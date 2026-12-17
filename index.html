@@ -321,7 +321,87 @@ body>section:not(#focus26){padding:16px;border-radius:19px;box-shadow:0 3px 18px
 #focus26 .focus-actions button,#focus26 .focus-confirm{min-height:36px}
 #focus26 .focus-info b{font-size:11px}
 @media(max-width:380px){body>section:not(#focus26){padding:12px}.match-summary37{gap:4px!important}.match-summary37>div+div{padding-left:6px!important}}
-</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 3.7</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
+
+/* 3.8 — Graphite / electric court. One visual language, not more decoration. */
+:root{--paper:#f4f5f7;--forest:#171e2a;--ink:#151c28;--muted:#647084}
+body:not(.focus-lock){background:#f0f2f5;color:#172131;padding:12px 14px calc(84px + env(safe-area-inset-bottom))}
+body>header.club33{padding:10px 3px 17px}
+.club-mark33{background:#182337;color:#d8f88a;box-shadow:none;border-radius:12px}
+.club-brand33 h1{color:#192338;font-weight:850;letter-spacing:-.05em}
+.club-brand33 small{color:#637087;letter-spacing:.18em}
+.club-edition33{background:#e3e8f0;color:#4a576b;border:0}
+.club-intro33{background:#182337;color:#fff;border-radius:18px;padding:23px;box-shadow:none}
+.club-intro33 small{color:#d8f88a}.club-intro33 p{color:#d5deec}
+.club-intro33:after{border-color:#d8f88a50;box-shadow:0 0 0 20px #d8f88a0d,0 0 0 42px #d8f88a08}
+body>section:not(#focus26){background:#fff;border:0;border-radius:17px;box-shadow:0 5px 22px #17213109;padding:16px}
+body>section:not(#focus26) h2,body>section:not(#focus26) h3{color:#192338;font-weight:800}
+body>section:not(#focus26) small,.attendance-note{color:#637087}
+body>section:not(#focus26) button{background:#202e46;color:white;border:0;border-radius:10px;font-size:14px}
+body>section:not(#focus26) input,body>section:not(#focus26) select{background:#f4f6fa;border:1px solid #e0e5ed;color:#172131;border-radius:9px}
+body>section:not(#focus26) details{background:#f4f6f9;border:0;border-radius:11px}
+body>section:not(#focus26) summary{color:#33435b}
+body>section:not(#focus26) .preview{background:#f1f4f9;color:#25364e;border-radius:11px}
+body>section:not(#focus26) .award{background:#f1f5e5;color:#34431e;border:0;border-radius:11px}
+body>section:not(#focus26) th{background:#eef1f6;color:#4b5870}
+body>section:not(#focus26) td,body>section:not(#focus26) th{border-color:#e9edf2}
+body>section:not(#focus26) .danger,body>section:not(#focus26) button[onclick="end()"]{background:#fae9e9;color:#963f49}
+#game{background:#fff!important;box-shadow:none!important}
+#game .match-summary37{background:#182337;border-radius:13px;color:white}
+#game .match-summary37 small{color:#aebbd0}
+#game .match-summary37 #clock{color:#d8f88a}
+#game .match-summary37>div+div{border-color:#ffffff25}
+#game .teams{background:#e9edf4;gap:5px;padding:5px;border-radius:13px}
+#game .team{background:#edf3ff;--team-accent:#2459a9;--team-button:#2459a9;color:#243f6c}
+#game .team+.team{background:#fff0e5;--team-accent:#a94f25;--team-button:#a94f25;color:#693a22}
+#game .serve24{background:#eef2f7;color:#25364e}
+#game .serve24 .line button{background:#e2e8f2;color:#35465f}
+#game .serve24 .line button.selected37{background:#253650;color:#fff}
+#game .deuce25{background:#eef3df;color:#46552c}
+#game .score-tools24 button[onclick="toggleBig()"]{background:#d8f88a;color:#172131;border:1px solid #c9e879}
+#game .score-tools24 button:not([onclick="toggleBig()"]){background:#edf0f5;color:#33435b}
+#game .match-meta37>div,#game .pick{background:#f2f4f8}
+#game .person button{background:#e9edf4;color:#34445e}
+#game .person button[onclick*="arrive"],#game .person button[onclick*="resume"]{background:#263952;color:white}
+#game .person button[onclick*="leave"]{background:#fae9e9;color:#963f49}
+#game .person>div:first-child small{background:#e8efd9;color:#435b26}
+#game .first-btn31{background:#e9edf4;color:#34445e}
+#game .first-btn31.chosen31{background:#d8f88a;color:#24371b}
+.club-nav33{background:#fff;border-top:1px solid #e3e7ef;box-shadow:0 -5px 20px #17213108}
+.club-nav33 button{color:#65738a}.club-nav33 button.on33{background:#e9eef6;color:#1e3659}
+#focus26{background:#121b2b;color:#fff;gap:6px;padding:7px 10px}
+#focus26.rotate29{padding:7px max(12px,env(safe-area-inset-bottom)) 7px max(12px,env(safe-area-inset-top))}
+#focus26 .focus-head{background:transparent;padding:0 4px}
+#focus26 .focus-head strong{color:#f4f7ff;font-size:15px}
+#focus26 .focus-head small{color:#b9c6db;font-size:12px}
+#focus26 .focus-head button{background:#25334b;color:#eaf0fc;border:0;border-radius:7px;min-height:35px}
+#focus26 .focus-info{color:#b7c3d7}
+#focus26 .focus-info b{color:#dbe6f8;background:#24334b}
+#focus26 .focus-info b.critical35{background:#d8f88a;color:#20301b}
+#focus26 .focus-court{background:#121b2b;border:1px solid #465774;gap:7px;padding:4px;border-radius:13px}
+#focus26 .focus-team{--accent:#a6ceff;--active:#203d67;--wash:#1b2b44;--edge:#435c80;background:var(--wash);color:#f0f5ff;border:2px solid var(--edge);border-radius:9px;box-shadow:none;padding:5px 8px}
+#focus26 .focus-team.orange{--accent:#ffbc91;--active:#563422;--wash:#302a2c;--edge:#775a4e;color:#fff2e7}
+#focus26 .focus-team:before{height:0}
+#focus26 .focus-team.focus-serving{background:var(--active);border:4px solid var(--accent);box-shadow:none;padding:3px 6px}
+#focus26 .focus-team.focus-serving:before{height:0}
+#focus26 .focus-team.winner35{background:#303b27;border:4px solid #d8f88a;box-shadow:none;padding:3px 6px}
+#focus26 .focus-team.winner35 .focus-number{color:#d8f88a}
+#focus26 .focus-teamname{color:var(--accent);letter-spacing:.16em;font-weight:800}
+#focus26 .focus-names{color:#f4f7ff;font-weight:700;font-size:clamp(13px,calc(var(--board-h,360px)*.047),21px)}
+#focus26 .focus-number{color:var(--accent);font-weight:900;font-family:Arial,system-ui,sans-serif;text-shadow:none;letter-spacing:-.055em;padding-right:.055em}
+#focus26 .focus-service{background:#ffffff0c;color:#dce5f4}
+#focus26 .focus-serving .focus-service{background:var(--accent);color:#172131}
+#focus26 .winner35 .focus-service{background:#d8f88a;color:#20301b}
+#focus26 .adv-server{background:#d8f88a;color:#20301b}
+#focus26 .focus-footer{background:#1d2a40;border-radius:9px;padding:4px;gap:4px}
+#focus26 .focus-actions button{background:#2b3b55;color:#eaf0fc;border:0;border-radius:6px;min-height:36px}
+#focus26 .focus-confirm{border-radius:6px;min-height:36px}
+#focus26 .focus-confirm:not(:disabled){background:#d8f88a;color:#172131}
+#focus26 .focus-confirm:disabled{background:#25344b;color:#aebbd0}
+#focus26 .focus-setup32{background:transparent;color:#eaf0fc}
+#focus26 .first-btn31{background:#34465f;color:#fff;border:0}
+#focus26 .first-btn31.chosen31{background:#d8f88a;color:#172131}
+@media(max-width:380px){body>section:not(#focus26){padding:12px}}
+</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 3.8</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
 function save(){if(viewing)return;try{localStorage.setItem('badminton-v1',JSON.stringify(s))}catch(e){}}function roster(){ $('setup').innerHTML='<h2>球員名單</h2><div class="line">人數 <select id="count" onchange="resize(+this.value)">'+Array.from({length:8},(_,i)=>'<option '+(s.players.length===i+4?'selected':'')+'>'+(i+4)+'</option>').join('')+'</select> 分鐘 <input type="number" min="10" max="300" value="'+s.minutes+'" onchange="s.minutes=Math.max(10,Math.min(300,+this.value||120));save()"></div>'+s.players.map((p,i)=>'<div class="line"><span>'+(i+1)+'</span><input maxlength="24" placeholder="球員姓名" value="'+esc(p.name)+'" oninput="s.players['+i+'].name=this.value;save()"><select onchange="s.players['+i+'].level=+this.value;save()">'+[1,2,3,4,5].map(l=>'<option value="'+l+'" '+(p.level===l?'selected':'')+'>'+['','★ 初學','★★ 初階','★★★ 中階','★★★★ 進階','★★★★★ 高手'][l]+'</option>').join('')+'</select></div>').join('')+'<button class="wide" onclick="start()">開始今日球局</button>'}
@@ -332,7 +412,7 @@ function metrics(){
  let key=(a,b)=>[a,b].sort((x,y)=>x-y).join(',');
  for(let g of s.games){let all=g.a.concat(g.b), ids=Array.isArray(g.eligible)?g.eligible:s.players.map((_,i)=>i), n=ids.length;
  m.forEach((v,i)=>{if(!ids.includes(i)){v.streak=0;v.playStreak=0;return}v.eligible++;v.expectedP+=4/n;v.expectedR+=(g.r==null?0:1/n);if(all.includes(i)){v.p++;v.streak=0;v.playStreak++}else{v.streak++;v.playStreak=0;if(i===g.r)v.r++;else v.rest++}});
- for(let i of all){let a=g.a.includes(i),d=a?g.x-g.y:g.y-g.x;m[i].d+=d;m[i][d>0?'w':'l']++}
+ for(let i of all){let a=g.a.includes(i),d=a?g.x-g.y:g.y-g.x;if(won25(g)){m[i].d+=d;m[i][d>0?'w':'l']++}}
  for(let t of [g.a,g.b])pair[key(...t)]=(pair[key(...t)]||0)+1;
  for(let a of g.a)for(let b of g.b)opp[key(a,b)]=(opp[key(a,b)]||0)+1}
  return {m,pair,opp,key}
@@ -344,7 +424,7 @@ function finish(){let g=s.current;if(!g||!won25(g))return;s.games.push(g);s.curr
 function end(){if(!confirm('結束今日活動？未確認的本場比分不會列入戰績。'))return;s.current=null;s.end=Date.now();save();render()}
 function reset(){if(!confirm('開始新活動將清除本次戰績，請先下載戰報。'))return;s.start=0;s.end=0;s.current=null;s.games=[];save();render()}
 function render(){let active=!!s.start;$('setup').hidden=active;$('game').hidden=!active;$('stats').hidden=!active;if(!active){roster();return}let g=s.current;$('game').innerHTML='<div id="clock"></div><small>已完成 '+s.games.length+' 場</small>'+(g?'<h2>第 '+(s.games.length+1)+' 場</h2><div class="teams">'+['x','y'].map((k,i)=>'<div class="team"><b>'+(i?'橘隊':'藍隊')+'</b><p>'+names(i?g.b:g.a)+'</p><div class="score">'+g[k]+'</div><button onclick="score(\''+k+'\',-1)">−1</button> <button onclick="score(\''+k+'\',1)">＋1</button></div>').join('')+'</div><p>裁判：<b>'+name(g.r)+'</b></p><p>休息：'+((g.eligible||s.players.map((_,i)=>i)).filter(i=>!g.a.concat(g.b,g.r).includes(i)&&!s.players[i].waiting&&!s.players[i].left).map(name).join('、')||'無')+'</p><button class="wide" '+(!won25(g)?'disabled':'')+' onclick="finish()">確認比分並安排下一場</button><button class="wide" onclick="end()">結束今日活動</button>':'<h2>今日活動已結束</h2><button onclick="reset()">新活動（保留名單）</button>');let {m}=metrics();$('stats').innerHTML='<h2>今日戰績</h2><small>累計上場差距 '+(Math.max(...m.map(v=>v.p))-Math.min(...m.map(v=>v.p)))+' 場｜累計裁判差距 '+(Math.max(...m.map(v=>v.r))-Math.min(...m.map(v=>v.r)))+' 次</small><div class="scroll"><table><tr><th>球員</th><th>上場</th><th>勝/敗</th><th>勝率</th><th>淨分</th><th>裁判</th><th>休息</th></tr>'+m.map((v,i)=>'<tr><td>'+name(i)+'</td><td>'+v.p+'</td><td>'+v.w+'/'+v.l+'</td><td>'+(v.p?Math.round(100*v.w/v.p):0)+'%</td><td>'+v.d+'</td><td>'+v.r+'</td><td>'+v.rest+'</td></tr>').join('')+'</table></div><button class="wide" onclick="report()">下載 PNG 戰報</button><h3>比賽紀錄</h3>'+s.games.map((g,i)=>'<p>'+ (i+1)+'. '+names(g.a)+' <b>'+g.x+' : '+g.y+'</b> '+names(g.b)+'<br><small>裁判：'+name(g.r)+'</small></p>').join('');tick()}
-function tick(){if(!$('clock'))return;let t=Math.max(0,Math.ceil((s.start+s.minutes*60000-(s.end||Date.now()))/1000));$('clock').textContent=s.end?'活動結束':t===0?'時間到 · 完成本場後結束':String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function tick(){if(!$('clock'))return;let t=Math.max(0,Math.ceil((s.start+s.minutes*60000-(s.end||(viewing?snapshotTime:Date.now())))/1000));$('clock').textContent=s.end?'活動結束':t===0?'時間到 · 完成本場後結束':String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function report(){let {m}=metrics(),c=document.createElement('canvas');c.width=1000;c.height=220+m.length*75;let x=c.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,c.width,c.height);x.fillStyle='#58e6b5';x.font='bold 44px sans-serif';x.fillText('不胖羽球｜今日戰報',40,65);x.fillStyle='white';x.font='25px sans-serif';x.fillText(new Date(s.start).toLocaleDateString('zh-TW')+' · '+s.games.length+' 場比賽',40,110);x.font='22px sans-serif';x.fillText('球員                 勝率                 勝/敗       上場       裁判       淨分',40,165);m.map((v,i)=>({...v,i})).sort((a,b)=>(b.p?b.w/b.p:0)-(a.p?a.w/a.p:0)||b.d-a.d).forEach((v,j)=>{let y=215+j*75;x.fillStyle='#20324a';x.fillRect(40,y-30,920,62);x.fillStyle='white';x.font='24px sans-serif';x.fillText(s.players[v.i].name,50,y,200);let rate=v.p?v.w/v.p:0;x.fillStyle='#58e6b5';x.fillRect(270,y+8,180*rate,8);x.fillText(Math.round(rate*100)+'%',270,y);x.fillStyle='white';[v.w+'/'+v.l,v.p,v.r,v.d].forEach((a,k)=>x.fillText(String(a),500+k*110,y))});let a=document.createElement('a');a.download='不胖羽球戰報.png';a.href=c.toDataURL('image/png');a.click()}
 let viewing=false, snapshotTime=0;
 try{if(location.hash.startsWith('#view=')){let data=JSON.parse(decodeURIComponent(location.hash.slice(6)));if(data.s&&Array.isArray(data.s.players)&&Array.isArray(data.s.games)){s=data.s;viewing=true;snapshotTime=data.at}}}catch(e){alert('分享連結無效')}
@@ -589,5 +669,8 @@ const tap37=focusTap27;focusTap27=function(k){if(!['x','y'].includes(k))return;t
 const finish37=finish;finish=function(){if(!viewing&&s.current&&!s.current.quickPending&&won25(s.current)){if(!s.current.startedAt){delete s.current.duration;delete s.current.finishedAt}}finish37()};
 const render37=render;render=function(){render37();if(!s.start)return;let game=$('game'),clock=$('clock');if(!game||!clock)return;let count=activeIds().length;let box=document.createElement('div');box.className='match-summary37';box.innerHTML='<div><small>活動剩餘時間</small></div><div><small>已完成</small><b>'+s.games.length+' 場</b></div><div><small>可輪替</small><b>'+count+' 人</b></div>';clock.before(box);box.firstElementChild.append(clock);let old=box.nextElementSibling;if(old?.tagName==='SMALL'&&old.textContent.startsWith('已完成'))old.remove();if(!s.current&&!s.end&&!viewing){let title=game.querySelector('h2');if(title){title.textContent='等候開賽';let p=title.nextElementSibling;if(p?.tagName==='P')p.remove();title.insertAdjacentHTML('afterend','<div class="waiting37"><b>還差 '+Math.max(0,4-count)+' 位球員</b><p>4人即可雙打自行計分；5人以上自動安排裁判。球友抵達後，請在下方更新出席狀態。</p></div>');let buttons=[...game.querySelectorAll(':scope > button')].filter(b=>['end()','shareSnapshot()'].includes(b.getAttribute('onclick')));if(buttons.length){let row=document.createElement('div');row.className='wait-actions37';buttons[0].before(row);buttons.forEach(b=>row.append(b))}}}if(s.current){let g=s.current;let ps=[...game.querySelectorAll(':scope > p')],ref=ps.find(p=>p.textContent.startsWith('裁判：')),rest=ps.find(p=>p.textContent.startsWith('休息：'));if(ref&&rest){let row=document.createElement('div');row.className='match-meta37';row.innerHTML='<div><small>裁判</small><b>'+name(g.r)+'</b></div><div><small>休息球員</small><b>'+esc(rest.textContent.slice(3))+'</b></div>';ref.before(row);ref.remove();rest.remove()}game.querySelectorAll('.serve24 button').forEach(b=>b.classList.toggle('selected37',b.getAttribute('onclick')==="setServe('"+g.firstServe+"')"))}clock.classList.toggle('long37',clock.textContent.length>8)};
 const tick37=tick;tick=function(){tick37();let c=$('clock');if(c)c.classList.toggle('long37',c.textContent.length>8)};
+
+const apply38=quickApply25;quickApply25=function(){let g=s.current;if(viewing||!g?.quickPending)return;apply38();if(!g.quickPending){g.quickSide=null;save();render()}};
+const render38=render;render=function(){render38();if(viewing||!s.current)return;let game=$('game');if(!game)return;let g=s.current;let p=game.querySelector('button[onclick="quickApply25()"]');if(p&&!g.quickPending)p.disabled=true;let row=[...game.querySelectorAll('.line')].find(e=>e.querySelector('button[onclick*="chooseMode"]'));if(row&&advOn(g))row.style.display='none';};
 initAttendance();resume36();if(!viewing){archive();save()}setInterval(tick,1000);render();
 </script></html>
