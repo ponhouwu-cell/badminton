@@ -26,7 +26,7 @@ linear-gradient(to right,transparent 25%,#e5f6e866 25%,#e5f6e866 calc(25% + 1px)
 #game button:focus-visible{outline:2px solid #c9ffe6;outline-offset:2px}
 #game .preview{background:#1b4238;border:1px solid #537869}
 @media(max-width:360px){#game .teams{gap:15px;padding:17px 10px}#game .team{padding:10px 5px}#game .team>p{font-size:13px}}
-</style><h1>🏸 不胖羽球</h1><small>公平輪替 · 雙打戰績 · 13 分制</small><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><script>
+.danger{background:#813e40;border-color:#d59191}#history-management .pick{border-bottom:1px solid #30445d;align-items:flex-start}#history-management .pick input{flex:none}#history-management .pick span{overflow-wrap:anywhere}</style><h1>🏸 不胖羽球</h1><small>公平輪替 · 雙打戰績 · 13 分制</small><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
 function save(){if(viewing)return;try{localStorage.setItem('badminton-v1',JSON.stringify(s))}catch(e){}}function roster(){ $('setup').innerHTML='<h2>球員名單</h2><div class="line">人數 <select id="count" onchange="resize(+this.value)">'+Array.from({length:7},(_,i)=>'<option '+(s.players.length===i+5?'selected':'')+'>'+(i+5)+'</option>').join('')+'</select> 分鐘 <input type="number" min="10" max="300" value="'+s.minutes+'" onchange="s.minutes=Math.max(10,Math.min(300,+this.value||120));save()"></div>'+s.players.map((p,i)=>'<div class="line"><span>'+(i+1)+'</span><input maxlength="24" placeholder="球員姓名" value="'+esc(p.name)+'" oninput="s.players['+i+'].name=this.value;save()"><select onchange="s.players['+i+'].level=+this.value;save()">'+[1,2,3,4,5].map(l=>'<option value="'+l+'" '+(p.level===l?'selected':'')+'>'+['','★ 初學','★★ 初階','★★★ 中階','★★★★ 進階','★★★★★ 高手'][l]+'</option>').join('')+'</select></div>').join('')+'<button class="wide" onclick="start()">開始今日球局</button>'}
@@ -139,5 +139,24 @@ const renderV1=render;render=function(){let wasOpen=$('attendance')?.open;render
 const oldShare=shareSnapshot;shareSnapshot=function(){s.preview=preview;return oldShare()};
 const tickOld=tick;tick=function(){tickOld();if(!s.start||s.end||viewing)return;let t=(s.start+s.minutes*60000-Date.now())/60000;for(let n of [15,5,0])if(t<=n&&!warned.has(n)){warned.add(n);if(t>n-1)beep()}};
 report=function(){let {m}=metrics(),c=document.createElement('canvas');c.width=900;c.height=400+m.length*64+awards().length*62;let x=c.getContext('2d');x.fillStyle='#0b1220';x.fillRect(0,0,c.width,c.height);x.fillStyle='#58e6b5';x.font='bold 48px sans-serif';x.fillText('不胖羽球｜今日戰報',40,72);x.font='26px sans-serif';x.fillStyle='#dbeafe';x.fillText(new Date(s.start).toLocaleDateString('zh-TW')+' · '+s.games.length+' 場',40,120);let y=180;for(let a of awards()){x.fillStyle='#203b46';x.fillRect(40,y-35,820,52);x.fillStyle='#58e6b5';x.fillText(a.join(' ｜ '),55,y,790);y+=62}y+=35;x.fillStyle='white';x.fillText('球員                 勝率        勝/敗       上場       裁判',40,y);y+=60;for(let v of m.map((v,i)=>({...v,i})).sort((a,b)=>b.w/(b.p||1)-a.w/(a.p||1))){x.fillStyle='#20324a';x.fillRect(40,y-32,820,54);x.fillStyle='white';x.fillText(s.players[v.i].name,55,y,230);x.fillText(Math.round(v.w/(v.p||1)*100)+'%',320,y);x.fillText(v.w+'/'+v.l,460,y);x.fillText(String(v.p),610,y);x.fillText(String(v.r),750,y);y+=64}let a=document.createElement('a');a.download='不胖羽球戰報.png';a.href=c.toDataURL('image/png');a.click()};
+
+function deleteHistory(ids){
+ if(viewing)return;
+ const selected=new Set(ids.map(Number));
+ const removable=history.filter(a=>selected.has(a.start)&&a.start!==s.start);
+ if(!removable.length)return alert('請選擇可刪除的歷史紀錄；本次球局須先開始新活動後才能刪除。');
+ if(!confirm('確定刪除 '+removable.length+' 筆歷史球局？刪除後無法復原，累積勝率將重新計算，常用球友名單不受影響。'))return;
+ const keys=new Set(removable.map(a=>a.start));
+ const remaining=history.filter(a=>!keys.has(a.start));
+ try{localStorage.setItem('badminton-history',JSON.stringify(remaining))}catch(e){return alert('儲存失敗，未刪除紀錄。')}
+ history=remaining;render();
+}
+function deleteSelectedHistory(){deleteHistory([...document.querySelectorAll('.history-delete:checked')].map(e=>e.value))}
+function selectHistoryAll(v){document.querySelectorAll('.history-delete:not(:disabled)').forEach(e=>e.checked=v)}
+const historyBase=historyHTML;
+historyHTML=function(){
+ let original=historyBase();if(viewing||!history.length)return original;
+ return original+'<details id="history-management"><summary>管理歷史戰績｜選擇性刪除</summary><p class="attendance-note">僅刪除勾選的球局及其出席紀錄，其他戰績與常用球友名單皆保留。本次球局請先結束並開始新活動後再刪除。</p>'+history.slice().reverse().map(a=>'<label class="pick"><input class="history-delete" type="checkbox" value="'+Number(a.start)+'" '+(a.start===s.start?'disabled':'')+'><span>'+esc(new Date(a.start).toLocaleString('zh-TW'))+'｜'+a.games.length+' 場'+(a.start===s.start?'（本次球局）':'')+'<br><small>'+esc(a.players.map(p=>p.name).join('、'))+'</small></span></label>').join('')+'<div class="line"><button onclick="selectHistoryAll(true)">全選</button><button onclick="selectHistoryAll(false)">取消全選</button></div><button class="wide danger" onclick="deleteSelectedHistory()">刪除勾選紀錄</button></details>';
+};
 initAttendance();if(!viewing){archive();save()}setInterval(tick,1000);render();
 </script></html>
