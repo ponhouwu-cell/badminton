@@ -26,7 +26,39 @@ body.focus-lock{overflow:hidden;overscroll-behavior:none}body.focus-lock> :not(#
 .focus-tap{display:none}.focus-footer{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}.focus-actions{flex:1;display:flex;gap:5px;flex-wrap:wrap;min-width:0}.focus-actions button{flex:1 0 auto;white-space:nowrap;min-height:37px}.focus-confirm{flex:none;background:var(--lime);color:#193222;font-weight:850;font-size:12px;border-radius:8px;min-height:37px;padding:5px 10px}.focus-confirm:disabled{background:#25332e;color:#a9b8ae;opacity:1}.adv-focus-setup{flex:1 0 100%;display:flex;justify-content:space-between;gap:8px;padding:3px 0}.adv-focus-setup .first-pick31{margin:0;flex:1;flex-wrap:nowrap;min-width:0;color:#cad8ce}.adv-focus-setup .first-pick31 b{font-size:11px;white-space:nowrap}.adv-focus-setup .first-btn31{min-height:34px;background:#293b35;color:#e8f1e9;font-size:11px;padding:4px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:105px}.adv-focus-setup .first-btn31.chosen31{background:var(--lime);color:#193222}
 @media(prefers-reduced-motion:no-preference){button{transition:filter .12s,background-color .12s}button:active:not(:disabled){filter:brightness(.93)}.focus-team.pulse34 .focus-number{animation:point40 .16s ease-out}@keyframes point40{0%{transform:scale(.95);opacity:.65}100%{transform:scale(1);opacity:1}}}
 @media(max-width:380px){body{padding-left:10px;padding-right:10px}section{padding:12px}.team{padding:10px 6px}.club-brand33 h1{font-size:24px}}
-</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 4.0</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
+
+/* 4.1 — Porcelain court: white canvas, substantial borders, restrained team colors. */
+#focus26{background:#fff;color:#26373e;gap:7px;padding:9px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left))}
+#focus26.rotate29{padding:9px max(12px,env(safe-area-inset-bottom)) 9px max(12px,env(safe-area-inset-top))}
+#focus26 .focus-head{padding:0 2px}
+#focus26 .focus-head strong{color:#24363b;font-size:15px;font-weight:800}
+#focus26 .focus-head small{color:#5d6c72}
+#focus26 .focus-head button,#focus26 .focus-actions button{background:#f4f6f6;color:#374b50;border:1.5px solid #d5dfe0;border-radius:9px;min-height:38px}
+#focus26 .focus-head button[aria-pressed="true"]{background:#e8f0ed;color:#315b4c;border-color:#b9d0c6}
+#focus26 .focus-info{color:#647379;font-size:11px;padding:1px 3px}
+#focus26 .focus-info b{color:#53656b}
+#focus26 .focus-info b.critical35{background:#f6edda;color:#785b25;border-radius:6px}
+#focus26 .focus-court{gap:9px;background:white}
+#focus26 .focus-team{--team:#315f91;--panel:#f5f8fc;--live:#eaf2fa;--edge:#8da9c6;--strong:#315f91;background:var(--panel);border:3px solid var(--edge);border-radius:14px;box-shadow:none;padding:7px 10px;color:#25343d}
+#focus26 .focus-team.orange{--team:#a45432;--panel:#fcf7f3;--live:#faeee5;--edge:#c9a08a;--strong:#a45432}
+#focus26 .focus-team.focus-serving{background:var(--live);border-color:var(--strong);box-shadow:inset 0 0 0 2px var(--strong)}
+#focus26 .focus-team.winner35{background:#f0f6ed;border:3px solid #507c53;box-shadow:inset 0 0 0 2px #507c53}
+#focus26 .focus-teamname{color:var(--team);font-size:12px;letter-spacing:.13em}
+#focus26 .focus-names{color:#283840;font-weight:700}
+#focus26 .focus-number{color:var(--team);font-weight:800;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.05em;padding-right:.05em}
+#focus26 .focus-service{background:#fff;color:#51646d;border:1px solid #dbe3e7;border-radius:7px;font-weight:650}
+#focus26 .focus-serving .focus-service{background:var(--strong);color:white;border-color:var(--strong)}
+#focus26 .winner35 .focus-number{color:#396740}
+#focus26 .winner35 .focus-service{background:#396740;color:#fff;border-color:#396740}
+#focus26 .adv-server{background:#dcece1;color:#28533d}
+#focus26 .focus-footer{padding:0;gap:6px;background:white}
+#focus26 .focus-actions button[aria-pressed="true"]{background:#e0ebe5;color:#28543f;border-color:#8eb39e}
+#focus26 .focus-confirm{background:#254d40;color:#fff;min-height:38px;border-radius:9px}
+#focus26 .focus-confirm:disabled{background:#edf1f0;color:#667772}
+#focus26 .adv-focus-setup .first-pick31{color:#4c626a}
+#focus26 .adv-focus-setup .first-btn31{background:#f0f3f4;color:#40565f;border:1px solid #d6dfe2}
+#focus26 .adv-focus-setup .first-btn31.chosen31{background:#e2eee5;color:#28543f;border-color:#93b7a0}
+</style><header class="club33"><div class="club-mark33" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 31L9 8l10 4 5-5 5 5 10-4-8 23M17 31h14M19 35h10M24 35v7M19 12l3 19m7-19-3 19"/><path d="M18 35a6 6 0 0012 0"/></svg></div><div class="club-brand33"><small>BADMINTON CLUB</small><h1>不胖羽球</h1></div><span class="club-edition33">V 4.1</span></header><div id="clubintro33" class="club-intro33"></div><section id="setup"></section><section id="game" hidden></section><section id="stats" hidden></section><nav id="clubnav33" class="club-nav33" aria-label="主要導覽"></nav><script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let s;try{s=JSON.parse(localStorage.getItem('badminton-v1'))}catch(e){}if(!s)s={players:Array.from({length:8},()=>({name:'',level:3})),games:[],current:null,start:0,end:0,minutes:120};
 function save(){if(viewing)return;try{localStorage.setItem('badminton-v1',JSON.stringify(s))}catch(e){}}function roster(){ $('setup').innerHTML='<h2>球員名單</h2><div class="line">人數 <select id="count" onchange="resize(+this.value)">'+Array.from({length:8},(_,i)=>'<option '+(s.players.length===i+4?'selected':'')+'>'+(i+4)+'</option>').join('')+'</select> 分鐘 <input type="number" min="10" max="300" value="'+s.minutes+'" onchange="s.minutes=Math.max(10,Math.min(300,+this.value||120));save()"></div>'+s.players.map((p,i)=>'<div class="line"><span>'+(i+1)+'</span><input maxlength="24" placeholder="球員姓名" value="'+esc(p.name)+'" oninput="s.players['+i+'].name=this.value;save()"><select onchange="s.players['+i+'].level=+this.value;save()">'+[1,2,3,4,5].map(l=>'<option value="'+l+'" '+(p.level===l?'selected':'')+'>'+['','★ 初學','★★ 初階','★★★ 中階','★★★★ 進階','★★★★★ 高手'][l]+'</option>').join('')+'</select></div>').join('')+'<button class="wide" onclick="start()">開始今日球局</button>'}
